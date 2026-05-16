@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Flower Animation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:#1f1f1f;
+    overflow:hidden;
+    font-family:sans-serif;
+}
+
+.container{
+    position:relative;
+    width:400px;
+    height:500px;
+}
+
+/* glowing particles */
+.container span{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#d9ff00;
+    border-radius:50%;
+    animation: float 6s linear infinite;
+    box-shadow:0 0 10px #d9ff00;
+}
+
+.container span:nth-child(1){left:20%; animation-delay:0s;}
+.container span:nth-child(2){left:50%; animation-delay:2s;}
+.container span:nth-child(3){left:70%; animation-delay:4s;}
+.container span:nth-child(4){left:40%; animation-delay:1s;}
+.container span:nth-child(5){left:80%; animation-delay:3s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(500px) scale(0);
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100px) scale(1);
+        opacity:0;
+    }
+}
+
+/* flower stems */
+.flower{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.stem{
+    position:absolute;
+    width:8px;
+    height:220px;
+    background:#00ffee;
+    border-radius:10px;
+    bottom:0;
+    box-shadow:0 0 10px #00ffee;
+}
+
+.stem1{
+    left:-100px;
+    transform:rotate(-20deg);
+}
+
+.stem2{
+    left:0;
+}
+
+.stem3{
+    left:100px;
+    transform:rotate(20deg);
+}
+
+/* leaves */
+.leaf{
+    position:absolute;
+    width:50px;
+    height:25px;
+    background:#00ffd5;
+    border-radius:50px 0;
+    box-shadow:0 0 10px #00ffd5;
+}
+
+.leaf1{
+    top:120px;
+    left:-40px;
+    transform:rotate(-30deg);
+}
+
+.leaf2{
+    top:160px;
+    left:5px;
+    transform:rotate(40deg);
+}
+
+.leaf3{
+    top:100px;
+    left:-40px;
+    transform:rotate(-30deg);
+}
+
+.leaf4{
+    top:150px;
+    left:5px;
+    transform:rotate(40deg);
+}
+
+.leaf5{
+    top:110px;
+    left:-40px;
+    transform:rotate(-30deg);
+}
+
+.leaf6{
+    top:160px;
+    left:5px;
+    transform:rotate(40deg);
+}
+
+/* flowers */
+.flower-top{
+    position:absolute;
+    top:-40px;
+    left:-28px;
+    width:65px;
+    height:65px;
+}
+
+.petal{
+    position:absolute;
+    width:35px;
+    height:35px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 20px white;
+}
+
+.p1{top:0; left:15px;}
+.p2{top:15px; left:0;}
+.p3{top:15px; right:0;}
+
+.center{
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:yellow;
+    border-radius:50%;
+    top:22px;
+    left:23px;
+    box-shadow:0 0 15px yellow;
+}
+
+/* birthday text */
+.text{
+    position:absolute;
+    top:30px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+    text-shadow:0 0 10px white;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white;
+    }
+    to{
+        text-shadow:0 0 20px #00ffee;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="text">
+        Happy Birthday 🌸
+    </div>
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+    <div class="flower">
+
+        <!-- Left flower -->
+        <div class="stem stem1">
+            <div class="leaf leaf1"></div>
+            <div class="leaf leaf2"></div>
+
+            <div class="flower-top">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="center"></div>
+            </div>
+        </div>
+
+        <!-- Center flower -->
+        <div class="stem stem2">
+            <div class="leaf leaf3"></div>
+            <div class="leaf leaf4"></div>
+
+            <div class="flower-top">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="center"></div>
+            </div>
+        </div>
+
+        <!-- Right flower -->
+        <div class="stem stem3">
+            <div class="leaf leaf5"></div>
+            <div class="leaf leaf6"></div>
+
+            <div class="flower-top">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="center"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
